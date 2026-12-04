@@ -20,7 +20,10 @@ There is no test suite.
 
 ## Architecture
 
-- **Stack**: Vite + React 18 + TypeScript + Tailwind CSS (no theme extensions; plain Tailwind utility classes) + React Router v7 + framer-motion.
+- **Stack**: Vite + React 18 + TypeScript + Tailwind CSS + React Router v7 + framer-motion + three.js (`@react-three/fiber` v8 / `@react-three/drei` v9 — pinned to the React 18 line).
+- **Design system**: Tailwind theme extends `ink-*` dark colors, `font-display` (Space Grotesk) / `font-sans` (Plus Jakarta Sans, loaded in `index.html`) and custom animations. Reusable classes (`btn-primary`, `btn-ghost`, `btn-dark`, `eyebrow`, `glass`, `text-gradient`, `grid-floor`, `noise`, `dot-pattern`) live in `src/index.css` `@layer components`.
+- **3D**: scenes are in `src/components/three/` (`HeroScene` for `/`, `BtpScene` procedural city for `/btp`). Always mount them through `Scene3D`, which lazy-loads the three.js chunk, mounts only when on screen, and skips 3D on `prefers-reduced-motion`, missing WebGL, or a render error. Don't use drei's `Environment`/remote assets (no CDN loads).
+- **Shared UI** (`src/components/ui/`): `PageHeader` (hero for every inner page), `SectionHeading`, `TiltCard` (pointer-driven 3D tilt used by all cards), `AnimatedCounter`, `BtpSubNav` (secondary nav on BTP inner pages), `ScrollEffects` (progress bar + scroll-to-top on route change, mounted in `App.tsx`).
 - **Routing** (`src/App.tsx`): a single `BrowserRouter` with all routes declared inline. The site has two sections sharing the same `Navbar`/`Footer`/`WhatsAppButton` layout:
   - Main business (IT, stationery, printing, real estate): `/`, `/services`, `/galerie`, `/avis`, `/contact` → `src/pages/`
   - BTP (construction / public works) sub-site: `/btp`, `/btp/services`, `/btp/devis`, `/btp/projets`, `/btp/chantiers` → `src/pages/btp/`, with `Btp*` components in `src/components/`

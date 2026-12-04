@@ -1,3 +1,92 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply font-sans antialiased text-slate-900;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight;
+  }
+  ::selection {
+    @apply bg-orange-500 text-white;
+  }
+}
+
+@layer components {
+  /* Verre dépoli pour cartes et barres */
+  .glass {
+    @apply bg-white/[0.06] backdrop-blur-xl border border-white/10;
+  }
+  .glass-light {
+    @apply bg-white/70 backdrop-blur-xl border border-white/60;
+  }
+
+  /* Texte en dégradé animé */
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-[length:200%_auto] animate-gradient-pan;
+    background-image: linear-gradient(90deg, #fb923c, #f97316, #fbbf24, #fb923c);
+  }
+
+  /* Boutons */
+  .btn-primary {
+    @apply relative inline-flex items-center justify-center gap-2 overflow-hidden rounded-full px-8 py-4 font-semibold text-white
+      bg-gradient-to-r from-orange-500 to-amber-500 shadow-[0_10px_40px_-10px_rgba(249,115,22,0.8)]
+      transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_50px_-10px_rgba(249,115,22,0.9)];
+  }
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-white
+      border border-white/20 bg-white/5 backdrop-blur-md transition-all duration-300 hover:bg-white/15 hover:-translate-y-0.5;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-8 py-4 font-semibold text-white
+      bg-ink-900 transition-all duration-300 hover:-translate-y-0.5 hover:bg-ink-700 shadow-xl;
+  }
+
+  /* Pastille de section */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 rounded-full border border-orange-500/30 bg-orange-500/10 px-4 py-1.5
+      text-xs font-semibold uppercase tracking-[0.2em] text-orange-500;
+  }
+
+  /* Sol quadrillé en perspective (effet 3D CSS) */
+  .grid-floor {
+    background-image:
+      linear-gradient(to right, rgba(249, 115, 22, 0.25) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(249, 115, 22, 0.25) 1px, transparent 1px);
+    background-size: 64px 64px;
+    transform: perspective(600px) rotateX(62deg);
+    transform-origin: center top;
+    mask-image: linear-gradient(to bottom, transparent, black 30%, black 60%, transparent);
+  }
+
+  .dot-pattern {
+    background-image: radial-gradient(rgba(15, 23, 42, 0.12) 1px, transparent 1px);
+    background-size: 22px 22px;
+  }
+
+  .noise::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.06;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}
