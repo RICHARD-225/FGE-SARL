@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FaPhone, FaEnvelope, FaClock, FaMapMarkerAlt, FaWhatsapp } from 'react-icons/fa';
 import ContactForm from '../components/ContactForm';
+import PageHeader from '../components/ui/PageHeader';
 
 const Contact = () => {
   const contactInfo = [
@@ -31,23 +32,12 @@ const Contact = () => {
   ];
 
   return (
-    <div className="min-h-screen pt-20">
-      <section className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">Contactez-nous</h1>
-            <div className="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Nous sommes à votre écoute pour répondre à toutes vos questions
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHeader
+        eyebrow="Parlons de votre projet"
+        title="Contactez-nous"
+        subtitle="Nous sommes à votre écoute pour répondre à toutes vos questions"
+      />
 
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

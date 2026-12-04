@@ -59,7 +59,8 @@ const ContactForm = () => {
       setTimeout(() => {
         setSubmitMessage('');
       }, 5000);
-    } catch (error: any) {
+    } catch (err: unknown) {
+      const error = err as { message?: string; status?: number; text?: string };
       console.error('❌ Erreur EmailJS complète:', {
         message: error.message,
         status: error.status,

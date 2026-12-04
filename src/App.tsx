@@ -3,6 +3,7 @@ import { useEffect } from 'react';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppButton from './components/WhatsAppButton';
+import ScrollEffects from './components/ui/ScrollEffects';
 import Home from './pages/Home';
 import Services from './pages/Services';
 import Gallery from './pages/Gallery';
@@ -42,6 +43,7 @@ function App() {
   return (
     <Router>
       <TitleManager />
+      <ScrollEffects />
       <div className="flex flex-col min-h-screen">
         <Navbar />
         <main className="flex-grow">

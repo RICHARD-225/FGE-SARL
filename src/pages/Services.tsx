@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
 import { FaLaptop, FaBook, FaPrint, FaShieldAlt, FaHome } from 'react-icons/fa';
 import ServiceCard from '../components/ServiceCard';
+import PageHeader from '../components/ui/PageHeader';
 
 const Services = () => {
   const allServices = [
@@ -81,23 +82,12 @@ const Services = () => {
   ];
 
   return (
-    <div className="min-h-screen pt-20">
-      <section className="bg-gradient-to-r from-slate-900 to-slate-800 text-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="text-center"
-          >
-            <h1 className="text-5xl md:text-6xl font-bold mb-6">Nos Services</h1>
-            <div className="w-24 h-1 bg-orange-500 mx-auto mb-6"></div>
-            <p className="text-xl text-gray-300 max-w-3xl mx-auto">
-              Découvrez notre gamme complète de services professionnels adaptés à vos besoins
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="min-h-screen">
+      <PageHeader
+        eyebrow="Expertise"
+        title="Nos Services"
+        subtitle="Découvrez notre gamme complète de services professionnels adaptés à vos besoins"
+      />
 
       <section className="py-20 bg-gray-50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
